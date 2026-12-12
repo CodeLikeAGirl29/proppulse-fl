@@ -16,6 +16,7 @@ import { TermsForm } from "../components/terms-form";
 import { ContractCalendar, NumberedMilestone } from "../components/contract-calendar";
 import { NetSheet } from "../components/net-sheet";
 import { ClosingChecklist } from "../components/closing-checklist";
+import { NewDealModal } from "../components/new-deal-modal";
 
 type FieldErrors = Partial<Record<keyof DealInput, string>>;
 
@@ -58,6 +59,7 @@ export default function PropPulseDashboard() {
   const [form, setForm] = useState<DealInput>(DEFAULT_FORM);
   const [checklist, setChecklist] = useState<ChecklistItem[]>(INITIAL_CHECKLIST);
   const [activePreset, setActivePreset] = useState<DealPresetKey | null>(null);
+  const [dealModalOpen, setDealModalOpen] = useState(false);
 
   const validation = useMemo(() => DealInputSchema.safeParse(form), [form]);
 
@@ -103,10 +105,13 @@ export default function PropPulseDashboard() {
     );
   };
 
-  const resetDeal = () => {
-    setForm(DEFAULT_FORM);
+  // "Reset deal" opens the questions; answering them starts a fresh deal.
+  const startNewDeal = (deal: DealInput, preset: DealPresetKey | null) => {
+    setForm(deal);
     setChecklist(INITIAL_CHECKLIST);
-    setActivePreset(null);
+    setActivePreset(preset);
+    setDealModalOpen(false);
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const [street, cityLine] = splitAddress(form.propertyAddress);
@@ -120,13 +125,20 @@ export default function PropPulseDashboard() {
           <Wordmark />
           <button
             type="button"
-            onClick={resetDeal}
+            onClick={() => setDealModalOpen(true)}
+            aria-haspopup="dialog"
             className="rounded-md border border-rule-strong bg-paper px-3.5 py-1.5 text-[14px] font-medium text-ink transition-colors hover:border-gulf hover:text-gulf-deep"
           >
             Reset deal
           </button>
         </div>
       </header>
+
+      <NewDealModal
+        open={dealModalOpen}
+        onClose={() => setDealModalOpen(false)}
+        onSubmit={startNewDeal}
+      />
 
       <main className="mx-auto max-w-6xl px-5 pb-16 sm:px-8">
         {/* The property leads, the way it would on a listing sheet */}

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-label="PropPulse FL deadline timeline">
+  <rect width="1200" height="750" fill="#101113"/>
+  <rect x="60" y="60" width="1080" height="630" rx="18" fill="#17191c" stroke="#2a2d31" stroke-width="2"/>
+  <text x="110" y="150" font-family="Georgia, serif" font-size="54" font-weight="700" fill="#f2efe8">PropPulse FL</text>
+  <text x="110" y="196" font-family="monospace" font-size="22" fill="#8a9099" letter-spacing="3">FAR/BAR DEADLINES + SELLER NET SHEETS</text>
+  <line x1="130" y1="330" x2="1070" y2="330" stroke="#3a3f45" stroke-width="4"/>
+  <g font-family="monospace" font-size="20" fill="#8a9099" text-anchor="middle">
+    <circle cx="190" cy="330" r="16" fill="#3fa7a0"/><text x="190" y="385">EFFECTIVE</text>
+    <circle cx="430" cy="330" r="16" fill="#3fa7a0"/><text x="430" y="385">INSPECTION</text>
+    <circle cx="670" cy="330" r="16" fill="#3fa7a0"/><text x="670" y="385">FINANCING</text>
+    <circle cx="910" cy="330" r="16" fill="#e8b04a"/><text x="910" y="385">CLOSING</text>
+  </g>
+  <rect x="110" y="470" width="450" height="150" rx="10" fill="#101113" stroke="#2a2d31" stroke-width="2"/>
+  <text x="140" y="520" font-family="monospace" font-size="20" fill="#8a9099">DEADLINE ROLLOVER</text>
+  <text x="140" y="575" font-family="Georgia, serif" font-size="34" fill="#f2efe8">Weekend? Holiday?</text>
+  <text x="140" y="607" font-family="monospace" font-size="18" fill="#3fa7a0">next business day, handled</text>
+  <rect x="600" y="470" width="450" height="150" rx="10" fill="#101113" stroke="#2a2d31" stroke-width="2"/>
+  <text x="630" y="520" font-family="monospace" font-size="20" fill="#8a9099">SELLER NET SHEET</text>
+  <text x="630" y="575" font-family="Georgia, serif" font-size="34" fill="#f2efe8">What you walk away with</text>
+  <text x="630" y="607" font-family="monospace" font-size="18" fill="#3fa7a0">price in, net out</text>
+</svg>
